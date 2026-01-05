@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>페이지 범위 선택</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Pretendard", "Apple SD Gothic Neo", system-ui, -apple-system;
+            min-height: 100vh;
+            background: #edf2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        main {
+            width: min(520px, 92vw);
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 70px rgba(48, 86, 255, 0.15);
+        }
+        h1 { margin-top: 0; }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        label {
+            font-weight: 600;
+            color: #4c5675;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #d0d7ef;
+            font-size: 1rem;
+        }
+        button {
+            grid-column: span 2;
+            border: none;
+            padding: 16px;
+            border-radius: 999px;
+            background: linear-gradient(120deg, #1f7aec, #39c5ff);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .info {
+            margin-top: 12px;
+            color: #5d6889;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>분석할 페이지 범위를 선택하세요</h1>
+        <p>총 <strong>{{ job.page_count }}</strong> 페이지 중 원하는 구간을 지정할 수 있습니다.<br>
+            범위를 지정하면 그 구간만 분석하여 PDF를 생성합니다.</p>
+
+        <form method="post">
+            <div>
+                <label for="start_page">시작 페이지</label>
+                <input type="number" id="start_page" name="start_page" min="1" max="{{ job.page_count }}" value="1" required>
+            </div>
+            <div>
+                <label for="end_page">끝 페이지</label>
+                <input type="number" id="end_page" name="end_page" min="1" max="{{ job.page_count }}" value="{{ job.page_count }}" required>
+            </div>
+            <button type="submit">이 범위로 분석 시작</button>
+        </form>
+
+        <p class="info">범위 입력이 번거로우시면 시작 페이지를 1, 끝 페이지를 {{ job.page_count }} 그대로 두고 제출하시면 됩니다.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+
+% 한글 사용을 위해
+\usepackage{kotex}
+
+% 루비(위에 작은 글자) 표시
+\usepackage{ruby}
+\renewcommand{\rubysize}{0.6} % 루비 글자 크기 조절
+
+% 영문 위/아래에 각각 표시하는 매크로
+% 사용법: \rubyboth{표시할단어}{위의작은글자}{아래의작은글자}
+\usepackage{graphicx}
+
+% 아래쪽 한글(뜻) 위치 조정 가능 매크로
+\newcommand{\rubyboth}[3]{%
+  \leavevmode
+  \setbox0=\hbox{#1}%
+  \setbox1=\hbox{\scriptsize #2}%
+  \setbox2=\hbox{\scriptsize #3}%
+  \dimen0=\wd0 % 본문
+  \dimen2=\wd1 % 위
+  \dimen4=\wd2 % 아래
+  \ifdim\dimen2>\dimen0 \dimen0=\dimen2 \fi
+  \ifdim\dimen4>\dimen0 \dimen0=\dimen4 \fi
+  \setbox1=\hbox{\scriptsize #2}%
+  \setbox2=\hbox{\scriptsize #3}%
+  \hbox{%
+    \vbox{%
+      \hbox to \dimen0{\hfil\raisebox{-1ex}{\box1}\hfil}% 위 글자 위치(높이 조절 가능)
+      \hbox to \dimen0{\hfil\box0\hfil}% 본문
+      \hbox to \dimen0{\hfil\raisebox{1ex}{\box2}\hfil}% 아래 글자 위치(낮춤 조절 가능)
+    }%
+  }%
+}
+
+\begin{document}
+국민을 위한, 국민에 의한, 국민의 정부.
+
+\noindent \rubyboth{For the people,}{국민을 위한}{전치사구} \rubyboth{by the people,}{국민에 의한}{전치사구} \rubyboth{of the people.}{국민의.}{전치사구}
+
+책임을 회피하고 있는 김석 봄 회장은 이미 5000억 원을 현금화했다.
+
+\noindent \rubyboth{Coupang}{쿠팡}{고유명사} \rubyboth{shares}{주식}{복수명사} \rubyboth{plunge}{폭락}{비3인칭동사} \rubyboth{…}{...}{} \rubyboth{Chairman}{회장}{고유명사} \rubyboth{Bom}{봄}{고유명사} \rubyboth{Suk}{석}{고유명사} \rubyboth{Kim,}{김,}{고유명사} \rubyboth{who is}{그는}{관계절} \rubyboth{dodging responsibility,}{책임을 회피하고}{일반명사} \rubyboth{has}{이미}{3인칭단수동사} \rubyboth{already}{현금화했다}{부사구} \rubyboth{cashed out}{5000억 원을.}{동사원형} \rubyboth{500 billion won.}{}{일반명사}
+
+서울에 보면 내일 아침 8도지만, 느껴지는 것은 영하 12도이고, ‘영하 35도 북극 한파가’ 다가오고 있다.'
+
+\noindent \rubyboth{Seoul}{서울}{고유명사} \rubyboth{to}{에}{TO부정사} \rubyboth{see}{보면}{동사원형} \rubyboth{–}{영하}{} \rubyboth{8 ° C tomorrow morning,}{내일 아침 8도,}{일반명사} \rubyboth{feeling}{느껴지는}{일반명사} \rubyboth{like}{것은}{전치사} \rubyboth{–}{영하}{} \rubyboth{12 ° C}{12도}{일반명사} \rubyboth{…}{...}{} \rubyboth{‘}{‘}{} \rubyboth{–}{영하}{} \rubyboth{35 ° C Arctic air}{35도 북극 한파가}{일반명사} \rubyboth{’}{’}{} \rubyboth{on the way.}{다가오고 있다.'}{전치사구}
+
+2026 엘란트라는 당신에게 신선하고 감각적인 디자인을 선사합니다.
+
+\noindent \rubyboth{2026 ELANTRA}{2026 엘란트라}{일반명사} \rubyboth{brings}{선사합니다}{3인칭단수동사} \rubyboth{you}{당신에게}{인칭대명사} \rubyboth{a fresh, edgy design.}{신선하고 감각적인 디자인을.}{일반명사}
+
+오늘날 사용하기 쉽지만 미래에서 온 것 같은 현대적인 편의 시설과 기술 기능을 제공하면서, 당신에게 모든 것을 제공합니다.
+
+\noindent \rubyboth{All}{모든}{일반명사} \rubyboth{while giving}{제공하면서}{전치사구} \rubyboth{you}{당신에게}{인칭대명사} \rubyboth{modern amenities and tech}{현대적인 편의 시설과 기술}{일반명사} \rubyboth{features}{기능}{복수명사} \rubyboth{that are}{이것은}{관계절} \rubyboth{easy}{쉬운}{일반명사} \rubyboth{to}{하도록}{TO부정사} \rubyboth{use}{사용}{동사원형} \rubyboth{today,}{오늘날,}{일반명사} \rubyboth{but}{하지만}{등위접속사} \rubyboth{feel}{느껴지는}{비3인칭동사} \rubyboth{like}{마치}{전치사} \rubyboth{they}{그것들이}{인칭대명사} \rubyboth{’re}{있는}{비3인칭동사} \rubyboth{from the future.}{미래에서 온 것 같은.}{전치사구}
+
+\end{document}

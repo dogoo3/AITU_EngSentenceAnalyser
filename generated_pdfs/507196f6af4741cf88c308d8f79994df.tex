@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+
+% 한글 사용을 위해
+\usepackage{kotex}
+
+% 루비(위에 작은 글자) 표시
+\usepackage{ruby}
+\renewcommand{\rubysize}{0.6} % 루비 글자 크기 조절
+
+% 영문 위/아래에 각각 표시하는 매크로
+% 사용법: \rubyboth{표시할단어}{위의작은글자}{아래의작은글자}
+\usepackage{graphicx}
+
+% 아래쪽 한글(뜻) 위치 조정 가능 매크로
+\newcommand{\rubyboth}[3]{%
+  \leavevmode
+  \setbox0=\hbox{#1}%
+  \setbox1=\hbox{\scriptsize #2}%
+  \setbox2=\hbox{\scriptsize #3}%
+  \dimen0=\wd0 % 본문
+  \dimen2=\wd1 % 위
+  \dimen4=\wd2 % 아래
+  \ifdim\dimen2>\dimen0 \dimen0=\dimen2 \fi
+  \ifdim\dimen4>\dimen0 \dimen0=\dimen4 \fi
+  \setbox1=\hbox{\scriptsize #2}%
+  \setbox2=\hbox{\scriptsize #3}%
+  \hbox{%
+    \vbox{%
+      \hbox to \dimen0{\hfil\raisebox{-1ex}{\box1}\hfil}% 위 글자 위치(높이 조절 가능)
+      \hbox to \dimen0{\hfil\box0\hfil}% 본문
+      \hbox to \dimen0{\hfil\raisebox{1ex}{\box2}\hfil}% 아래 글자 위치(낮춤 조절 가능)
+    }%
+  }%
+}
+
+\begin{document}
+나는 펜 하나를 가지고 있다.
+
+\noindent \rubyboth{I}{나는}{인칭대명사} \rubyboth{have}{가지고 있다}{비3인칭동사} \rubyboth{a pen.}{펜 하나를.}{일반명사}
+
+나는 사과를 가지고 있다.
+
+\noindent \rubyboth{I}{나는}{인칭대명사} \rubyboth{have}{가지고 있다}{비3인칭동사} \rubyboth{a apple.}{사과를.}{일반명사}
+
+동쪽 바다 물 그리고 백두산
+
+\noindent \rubyboth{East}{동쪽}{고유명사} \rubyboth{sea}{바다}{일반명사} \rubyboth{water}{물}{일반명사} \rubyboth{and}{그리고}{등위접속사} \rubyboth{Mt.}{산}{고유명사} \rubyboth{Backdu}{백두}{고유명사}
+
+국민을 위한, 국민에 의한, 국민의 정부.
+
+\noindent \rubyboth{For the people,}{국민을 위한}{전치사구} \rubyboth{by the people,}{국민에 의한}{전치사구} \rubyboth{of the people.}{국민의.}{전치사구}
+
+나의 정부와 공군은 매우 강력한 군사력이다.
+
+\noindent \rubyboth{My government and airforce}{나의 정부와 공군}{일반명사} \rubyboth{is}{은}{3인칭단수동사} \rubyboth{very}{매우}{부사구} \rubyboth{strong military force.}{강력한 군사력이다.}{일반명사}
+
+\end{document}

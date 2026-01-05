@@ -1,0 +1,105 @@
+\documentclass[12pt]{article}
+
+% 한글 사용을 위해
+\usepackage{kotex}
+
+% 루비(위에 작은 글자) 표시
+\usepackage{ruby}
+\renewcommand{\rubysize}{0.6} % 루비 글자 크기 조절
+
+% 영문 위/아래에 각각 표시하는 매크로
+% 사용법: \rubyboth{표시할단어}{위의작은글자}{아래의작은글자}
+\usepackage{graphicx}
+
+% 아래쪽 한글(뜻) 위치 조정 가능 매크로
+\newcommand{\rubyboth}[3]{%
+  \leavevmode
+  \setbox0=\hbox{#1}%
+  \setbox1=\hbox{\scriptsize #2}%
+  \setbox2=\hbox{\scriptsize #3}%
+  \dimen0=\wd0 % 본문
+  \dimen2=\wd1 % 위
+  \dimen4=\wd2 % 아래
+  \ifdim\dimen2>\dimen0 \dimen0=\dimen2 \fi
+  \ifdim\dimen4>\dimen0 \dimen0=\dimen4 \fi
+  \setbox1=\hbox{\scriptsize #2}%
+  \setbox2=\hbox{\scriptsize #3}%
+  \hbox{%
+    \vbox{%
+      \hbox to \dimen0{\hfil\raisebox{-1ex}{\box1}\hfil}% 위 글자 위치(높이 조절 가능)
+      \hbox to \dimen0{\hfil\box0\hfil}% 본문
+      \hbox to \dimen0{\hfil\raisebox{1ex}{\box2}\hfil}% 아래 글자 위치(낮춤 조절 가능)
+    }%
+  }%
+}
+
+\begin{document}
+스미스 박사는 미국 대학을 졸업했습니까?
+
+\noindent \rubyboth{Dr.}{박사}{고유명사} \rubyboth{Smith}{스미스}{고유명사} \rubyboth{graduated}{졸업했다}{과거형동사} \rubyboth{from the U.S.A. university}{미국 대학에서}{전치사구} \rubyboth{?}{?}{}
+
+그래, 그는 했다!
+
+\noindent \rubyboth{Yes,}{그래,}{} \rubyboth{he}{그는}{인칭대명사} \rubyboth{did}{했다}{과거형동사} \rubyboth{!}{!}{}
+
+그는 '기다려... 이것이 사실인가?'라고 말했다.
+
+\noindent \rubyboth{He}{그는}{인칭대명사} \rubyboth{said,}{말했다,}{과거형동사} \rubyboth{'Wait}{'기다려}{동사원형} \rubyboth{...}{...}{} \rubyboth{is}{이것이}{3인칭단수동사} \rubyboth{it}{그것이}{인칭대명사} \rubyboth{true}{사실인가}{일반명사} \rubyboth{?'}{?'}{}
+
+그리고 떠났다.
+
+and left.
+
+이것은 마지막 문장이다.
+
+\noindent \rubyboth{This}{이것은}{일반명사} \rubyboth{is}{이다}{3인칭단수동사} \rubyboth{the last sentence.}{마지막 문장이다.}{일반명사}
+
+나는 너에게 거듭 말했지, 너의 시간을 현명하게 관리하는 것이 결국 시간을 절약한다고.
+
+\noindent \rubyboth{I}{나는}{인칭대명사} \rubyboth{told}{말했다}{과거형동사} \rubyboth{you}{너에게}{인칭대명사} \rubyboth{time}{시간}{일반명사} \rubyboth{after time}{거듭}{전치사구} \rubyboth{that managing}{관리하는 것이}{전치사구} \rubyboth{your time}{너의 시간을}{일반명사} \rubyboth{wisely}{현명하게}{부사구} \rubyboth{saves}{절약한다}{3인칭단수동사} \rubyboth{time}{시간을}{일반명사} \rubyboth{in the end.}{결국.}{전치사구}
+
+애플은 영국 스타트업을 10억 달러에 인수하는 것을 검토 중이다.
+
+\noindent \rubyboth{Apple}{애플}{고유명사} \rubyboth{is}{은}{3인칭단수동사} \rubyboth{looking}{검토 중이다}{일반명사} \rubyboth{at buying United Kingdom}{영국}{전치사구} \rubyboth{startup}{스타트업을}{과거형동사} \rubyboth{for\$ 1 billion.}{10억 달러에}{전치사구}
+
+세기의 마지막 마법사.
+
+\noindent \rubyboth{The last wizard}{마지막 마법사}{일반명사} \rubyboth{of the century.}{세기의.}{전치사구}
+
+어떤 효능은 인지 가능하지만, 다른 것들은 존재하지 않는다.
+
+\noindent \rubyboth{Some affordance}{어떤 효능은}{일반명사} \rubyboth{is}{존재한다}{3인칭단수동사} \rubyboth{perceivable, others}{인지 가능하지만, 다른 것들은}{일반명사} \rubyboth{are}{존재하지 않는다.}{비3인칭동사} \rubyboth{not.}{}{부사구}
+
+당신은 무엇을 알지 못하는지 알지 못하며, 그것이 당신이 여전히 배울 것이 더 있다는 것을 아는 방법이다.
+
+\noindent \rubyboth{You}{당신은}{인칭대명사} \rubyboth{do}{한다}{비3인칭동사} \rubyboth{n’t}{않는다}{부사구} \rubyboth{know}{알지}{동사원형} \rubyboth{what}{무엇을}{의문대명사} \rubyboth{do}{한다}{비3인칭동사} \rubyboth{n’t}{않는다}{일반명사} \rubyboth{know,}{알지 못한다는 것을,}{동사원형} \rubyboth{and}{그리고}{등위접속사} \rubyboth{that’s}{그것이}{일반명사 3인칭단수동사} \rubyboth{how}{방법이다}{부사구} \rubyboth{you}{당신이}{인칭대명사} \rubyboth{know}{아는}{비3인칭동사} \rubyboth{you}{당신이}{인칭대명사} \rubyboth{still}{여전히}{부사구} \rubyboth{have}{가지고}{비3인칭동사} \rubyboth{more}{더}{일반명사} \rubyboth{to}{해야}{TO부정사} \rubyboth{learn.}{배울 것이 있다는 것을.}{동사원형}
+
+만약 당신이 충분히 빠르게 달린다면, 당신은 아예 달리는 것을 두렵게 만드는 그 두려움으로부터 멀리 달아날 수 있다.
+
+\noindent \rubyboth{If}{만약}{전치사} \rubyboth{you}{당신이}{인칭대명사} \rubyboth{run}{달린다면}{비3인칭동사} \rubyboth{fast enough,}{충분히 빠르게,}{부사구} \rubyboth{you}{당신은}{인칭대명사} \rubyboth{can run}{달릴 수 있다}{동사원형} \rubyboth{away}{멀리}{부사구} \rubyboth{from the fear}{두려움으로부터}{전치사구} \rubyboth{that makes you}{당신을 만드는}{관계절} \rubyboth{afraid}{두렵게}{일반명사} \rubyboth{to}{하는}{TO부정사} \rubyboth{run}{달리는 것을}{동사원형} \rubyboth{at all.}{아예.}{부사구}
+
+이것이 작동하도록 하려면, 당신은 당신만큼 열심히 일한다고 말하는 다른 누구보다 더 열심히 일해야 한다.
+
+\noindent \rubyboth{To}{하기 위해}{TO부정사} \rubyboth{make}{만들다}{동사원형} \rubyboth{this work,}{이것이 작동하도록,}{일반명사} \rubyboth{you}{당신은}{인칭대명사} \rubyboth{have}{해야 한다}{비3인칭동사} \rubyboth{to}{하기}{TO부정사} \rubyboth{work}{일}{동사원형} \rubyboth{harder}{더 열심히}{부사구} \rubyboth{than anyone}{누구보다}{전치사구} \rubyboth{else}{다른}{부사구} \rubyboth{who says they work as much as you.}{당신만큼 열심히 일한다고 말하는 사람.}{관계절}
+
+당신은 다른 사람이 보는 것을 보는 것이 아니라, 당신이 보고 싶은 것을 봅니다. 그래서 인식이 모든 것을 바꿉니다.
+
+You see what you want to see, not what others see, and that’s why perception changes everything.
+
+경찰은 6채널 대시캠 영상을 발견했고, 경찰은 페달 오작동을 확인할 수 있었다(EDR 데이터는 회수되지 않았다).
+
+\noindent \rubyboth{The police}{경찰은}{일반명사} \rubyboth{found}{발견했다}{과거형동사} \rubyboth{the 6}{6채널}{일반명사} \rubyboth{-}{}{} \rubyboth{channel}{}{일반명사} \rubyboth{dashcam}{대시캠}{일반명사} \rubyboth{video, and the police}{영상을, 그리고 경찰은}{일반명사} \rubyboth{were}{할 수 있었다}{과거형동사} \rubyboth{able}{}{일반명사} \rubyboth{to}{}{TO부정사} \rubyboth{confirm}{확인할}{동사원형} \rubyboth{the pedal misapplication(EDR data}{페달 오작동을(EDR 데이터는}{일반명사} \rubyboth{was}{회수되지}{과거형동사} \rubyboth{not}{않았다)}{부사구} \rubyboth{retrieved}{}{일반명사} \rubyboth{.}{}{}
+
+"I can't believe he said, 'The answer is always C,' during the exam," she whispered.
+
+"I can't believe he said, 'The answer is always C,' during the exam," she whispered.
+
+The professor explained the concept of quid pro quo (a favor or advantage granted in return for something).
+
+The professor explained the concept of quid pro quo (a favor or advantage granted in return for something).
+
+그는 분명히 말했다, "나는 보고서를 금요일 오후 5시까지 (정확히, 예외 없이) 필요하다."
+
+\noindent \rubyboth{He}{그는}{인칭대명사} \rubyboth{clearly}{분명히}{부사구} \rubyboth{stated,}{말했다,}{과거형동사} \rubyboth{I}{나는}{인칭대명사} \rubyboth{need}{필요하다}{비3인칭동사} \rubyboth{the report}{보고서를}{일반명사} \rubyboth{by}{\textasciitilde{}까지}{전치사} \rubyboth{Friday}{금요일}{고유명사} \rubyboth{at 5 PM}{오후 5시}{전치사구} \rubyboth{(sharp',}{(정확히',}{일반명사} \rubyboth{no exceptions.}{예외 없이.}{일반명사}
+
+\end{document}

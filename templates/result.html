@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>결과 - LaTeX Analyzer</title>
+    <style>
+        body {
+            font-family: "Pretendard", "Apple SD Gothic Neo", system-ui, -apple-system;
+            margin: 0;
+            min-height: 100vh;
+            background: #f5f8ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111827;
+        }
+        main {
+            width: min(640px, 92vw);
+            background: #fff;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+        }
+        h1 { margin-top: 0; }
+        .summary { color: #5d6889; margin-bottom: 24px; }
+        .stat-box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .stat {
+            flex: 1 1 160px;
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 18px;
+            text-align: center;
+        }
+        .stat span { display: block; font-size: 2rem; font-weight: 700; color: #1f7aec; }
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        a.button {
+            flex: 1 1 200px;
+            border-radius: 999px;
+            padding: 16px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(120deg, #1f7aec, #39c5ff);
+        }
+        a.secondary {
+            background: #e5ecff;
+            color: #1f3a65;
+        }
+        .error { color: #d9534f; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>처리가 완료되었습니다.</h1>
+        <p class="summary">업로드한 파일: <strong>{{ job.filename }}</strong></p>
+
+        {% if job.status == 'completed' %}
+        <div class="stat-box">
+            <div class="stat">
+                <span>{{ job.total_sentences }}</span>
+                전체 문장 수
+            </div>
+            <div class="stat">
+                <span>{{ job.success_sentences }}</span>
+                성공한 문장 수
+            </div>
+            <div class="stat">
+                <span>{{ job.failed_sentences }}</span>
+                실패한 문장 수
+            </div>
+        </div>
+
+        <div class="actions">
+            <a class="button" href="{{ url_for('download', job_id=job.job_id) }}">새 PDF 다운로드</a>
+            <a class="button secondary" href="{{ url_for('index') }}">다른 PDF 업로드</a>
+        </div>
+        {% elif job.status == 'failed' %}
+        <p class="error">작업이 실패했습니다: {{ job.message }}</p>
+        <div class="actions">
+            <a class="button secondary" href="{{ url_for('index') }}">다시 시도하기</a>
+        </div>
+        {% else %}
+        <p>아직 작업이 진행 중입니다. <a href="{{ url_for('loading', job_id=job.job_id) }}">로딩 페이지</a>에서 상태를 확인하세요.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
